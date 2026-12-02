@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#122d2b">
-<meta name="description" content="以台灣時間追蹤 Codex、ChatGPT、Claude 的個人重置與用量，並查看 Codex 臨時公告。資料只保留在你的瀏覽器。">
+<meta name="description" content="以台灣時間追蹤 ChatGPT／Codex 共用額度與 Claude 的個人重置及用量，並查看 Codex 臨時公告。資料只保留在你的瀏覽器。">
 <title>AI Reset Taiwan｜個人額度重置小幫手</title>
 <style>
 :root{color-scheme:light;--ink:#142f2c;--muted:#506661;--paper:#f4f7f5;--line:#cbd8d2;--green:#205d48;--lime:#d7ef9e;--amber:#7b4c12;--white:#fff;--radius:14px;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
@@ -23,19 +23,19 @@
 </head>
 <body>
 <a href="#main" class="skip">跳至重置倒數</a>
-<header><div class="shell topbar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#205d48"/><path d="M28 14a11 11 0 1 0 2 12M28 7v8h-8" fill="none" stroke="#d7ef9e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 13v8l5 3" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></svg><div><h1>AI Reset Taiwan</h1><p>Codex · ChatGPT · Claude</p></div></div><div class="clock"><time id="now-tw">正在讀取台灣時間</time><span>Asia/Taipei · GMT+8</span></div></div></header>
+<header><div class="shell topbar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#205d48"/><path d="M28 14a11 11 0 1 0 2 12M28 7v8h-8" fill="none" stroke="#d7ef9e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 13v8l5 3" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></svg><div><h1>AI Reset Taiwan</h1><p>ChatGPT／Codex · Claude</p></div></div><div class="clock"><time id="now-tw">正在讀取台灣時間</time><span>Asia/Taipei · GMT+8</span></div></div></header>
 <main id="main" class="shell">
-<noscript><p class="noscript">請啟用 JavaScript 以使用倒數與儲存。初始預估時間為台灣 2026/12/03 08:00，尚未確認。</p></noscript>
+<noscript><p class="noscript">請啟用 JavaScript 以使用倒數與儲存。舊版初始預估已撤回；請查看帳戶用量及 Tibo 公開公告。</p></noscript>
 <div class="modebar"><span class="tag" id="mode-label">公告同步準備中 · 個人手動</span><p>設定僅存於此瀏覽器</p></div>
 
 <p id="storage-warning" class="notice" role="status" hidden></p>
 <div id="remote-warning" class="notice" role="status" hidden><p>另一個分頁已更新設定。你的未儲存輸入仍保留，請選擇要使用的版本。</p><div class="actions"><button id="load-remote" type="button">載入其他分頁設定</button><button id="keep-draft" type="button">保留我的輸入</button></div></div>
-<nav class="service-tabs" aria-label="選擇要追蹤的服務"><button type="button" data-service="codex" aria-pressed="true">Codex</button><button type="button" data-service="chatgpt" aria-pressed="false">ChatGPT</button><button type="button" data-service="claude" aria-pressed="false">Claude</button></nav><p id="service-help" class="service-help">個人時間依帳戶手動記錄；Codex 公告另列下方。</p>
+<nav class="service-tabs" aria-label="選擇要追蹤的服務"><button type="button" data-service="codex" aria-pressed="true">ChatGPT／Codex</button><button type="button" data-service="claude" aria-pressed="false">Claude</button></nav><p id="service-help" class="service-help">個人時間依帳戶手動記錄；Codex 公告另列下方。</p><p id="shared-rule" class="small muted">Plus／Pro／Business 從 12 月起陸續共用額度；Instant 聊天不扣此額度。請依帳戶「設定 → 用量」填寫。<a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits" target="_blank" rel="noopener noreferrer">官方說明</a></p><p id="migration-note" class="notice" hidden></p>
 <div class="dashboard">
-<section class="personal" id="personal-panel" aria-labelledby="personal-heading"><div class="section-top"><h2 id="personal-heading">我的 Codex 重置時間</h2><span class="tag" id="personal-badge">尚未設定</span></div><div class="personal-value" id="personal-value">記錄時間，開始倒數</div><p class="personal-count sr-only" id="personal-count" role="timer" aria-live="off" hidden></p><p id="personal-target">看一下帳戶的用量頁，填入還要等多久。</p><p class="small" id="personal-status"></p><button type="button" class="primary set-action" data-open="reset-hours" id="personal-edit">設定時間與用量</button><figure class="reset-dial-panel" id="personal-dial-panel" hidden aria-label="個人記錄的24小時圓盤"><div class="dial-layout"><div class="dial-space"><span class="dial-tick top">現在</span><span class="dial-tick right">6h</span><span class="dial-tick bottom">12h</span><span class="dial-tick left">18h</span><div class="dial-face" id="personal-dial" role="img"><div class="dial-center"><span>距離重置</span><strong id="personal-dial-value">尚未設定</strong><span>未來 24 小時</span></div></div></div><div class="dial-information"><p>現在<time id="personal-dial-now"></time></p><p>你記錄的時間<time id="personal-dial-target"></time></p><p id="personal-dial-note" class="muted"></p></div></div><figcaption>弧線代表剩餘時間，不是重置完成率。</figcaption></figure></section>
+<section class="personal" id="personal-panel" aria-labelledby="personal-heading"><div class="section-top"><h2 id="personal-heading">我的 ChatGPT／Codex 重置時間</h2><span class="tag" id="personal-badge">尚未設定</span></div><div class="personal-value" id="personal-value">記錄時間，開始倒數</div><p class="personal-count sr-only" id="personal-count" role="timer" aria-live="off" hidden></p><p id="personal-target">看一下帳戶的用量頁，填入還要等多久。</p><p class="small" id="personal-status"></p><button type="button" class="primary set-action" data-open="reset-hours" id="personal-edit">設定時間與用量</button><figure class="reset-dial-panel" id="personal-dial-panel" hidden aria-label="個人記錄的24小時圓盤"><div class="dial-layout"><div class="dial-space"><span class="dial-tick top">現在</span><span class="dial-tick right">6h</span><span class="dial-tick bottom">12h</span><span class="dial-tick left">18h</span><div class="dial-face" id="personal-dial" role="img"><div class="dial-center"><span>距離重置</span><strong id="personal-dial-value">尚未設定</strong><span>未來 24 小時</span></div></div></div><div class="dial-information"><p>現在<time id="personal-dial-now"></time></p><p>你記錄的時間<time id="personal-dial-target"></time></p><p id="personal-dial-note" class="muted"></p></div></div><figcaption>弧線代表剩餘時間，不是重置完成率。</figcaption></figure></section>
 <section id="global-section" class="global" aria-labelledby="global-heading"><div class="section-top"><h2 id="global-heading">Codex 臨時重置公告</h2><span class="tag warn" id="global-confidence">預估 · 尚未確認</span></div>
 <p id="global-approx" class="approx sr-only" role="timer" aria-live="off">正在計算預估時間</p>
-<p class="targetline sr-only" id="global-target">預估台灣時間 2026/12/03 08:00</p><p class="conversion" id="global-conversion"></p><p class="status-text small" id="global-status" role="status"></p>
+<p class="small" id="global-latest"></p><p class="targetline" id="global-target">預估台灣時間 2026/12/03 08:00</p><p class="conversion" id="global-conversion"></p><p class="status-text small" id="global-status" role="status"></p>
 <figure class="reset-dial-panel" id="global-dial-panel"  aria-label="全球預估的24小時圓盤"><div class="dial-layout"><div class="dial-space"><span class="dial-tick top">現在</span><span class="dial-tick right">6h</span><span class="dial-tick bottom">12h</span><span class="dial-tick left">18h</span><div class="dial-face" id="global-dial" role="img"><div class="dial-center"><span>距離預估</span><strong id="global-dial-value">尚未設定</strong><span>未來 24 小時</span></div></div></div><div class="dial-information"><p>現在<time id="global-dial-now"></time></p><p>預估時間<time id="global-dial-target"></time></p><p id="global-dial-note" class="muted"></p></div></div><figcaption>弧線代表剩餘時間，不是重置完成率。</figcaption></figure>
 
 </section>
@@ -48,8 +48,8 @@
 
 </div>
 <div class="storage-row"><h3>備份與本機資料</h3><p>localStorage 依瀏覽器及網址分開保存。清除網站資料、無痕模式或更換裝置後，設定可能消失；可先匯出備份。</p><div class="actions"><button type="button" id="export-settings">匯出設定</button><button type="button" id="import-button">匯入設定</button><input type="file" id="import-file" accept="application/json,.json" hidden><button type="button" id="reset-all">清除全部設定</button></div><p class="error" id="import-error" role="alert"></p></div></details>
-<section class="source" aria-labelledby="source-heading"><h2 id="source-heading">時間從哪裡來？</h2><div class="source-grid"><dl><dt>資料方式</dt><dd>全球：定期公告快照；個人：手動記錄</dd><dt>全球來源</dt><dd id="source-description"></dd><dt>原文公告</dt><dd id="source-link"></dd><dt>可信度</dt><dd id="source-confidence"></dd><dt>設定更新</dt><dd id="global-updated"></dd><dt>公告發布</dt><dd id="published-at">未取得可驗證的完整時間戳</dd></dl><div><p>初始時間來自使用者提供的公告截圖：依 2026/12/01 貼文的「明天太平洋標準時間下午 4 點左右」推算，得到台灣 12/03 08:00。這是預估，未驗證原文貼文網址。</p><div class="links-row"><a href="https://tibosay.com/zh" target="_blank" rel="noopener noreferrer">TiboSay 參考網站</a><a href="https://help.openai.com/en/articles/20001498-how-resets-work-in-codex" target="_blank" rel="noopener noreferrer">OpenAI 重置說明</a></div><details><summary>公開資料與同步狀態</summary><p>2026/12/02 核查：TiboSay 自述根據 @thsottiaux 公開貼文，由 AI 分類，與 OpenAI 無隸屬關係。網站有免費 API 文件，條款允許合理使用；初版未取得 API 回應；2026/12/02 已成功取得公開 JSON，但長期穩定性仍無保證。V1.2 透過 GitHub Actions 查詢公開 API，再發布同源快照；不把 AI 預測當成公告。</p><p>同步時效見頁面上方。2026/12/02 已實測 API 200；單次成功不代表保證可用。來源沒有 CORS 回應標頭，因此由排程擷取，瀏覽器不直連第三方。</p><div class="links-row"><a href="https://tibosay.com/zh/cli" target="_blank" rel="noopener noreferrer">API 文件</a><a href="https://tibosay.com/zh/terms" target="_blank" rel="noopener noreferrer">使用條款</a></div></details></div></div></section>
-<footer><p>獨立的個人時間工具，與 OpenAI、Anthropic 無隸屬關係。</p><p>V1.4 · 三種服務獨立追蹤 · 不呼叫付費 API</p></footer>
+<section class="source" aria-labelledby="source-heading"><h2 id="source-heading">時間從哪裡來？</h2><div class="source-grid"><dl><dt>資料方式</dt><dd>全球：定期公告快照；個人：手動記錄</dd><dt>全球來源</dt><dd id="source-description"></dd><dt>原文公告</dt><dd id="source-link"></dd><dt>可信度</dt><dd id="source-confidence"></dd><dt>設定更新</dt><dd id="global-updated"></dd><dt>公告發布</dt><dd id="published-at">未取得可驗證的完整時間戳</dd></dl><div><p>舊版初始 12/03 08:00 推算已撤回：貼文發布時美西仍是 11/30，原公告對應台灣 12/02 08:00。最新完成公告與下一次預告分開顯示；EOD 是當天結束前的期限，並非精確重置時刻。</p><div class="links-row"><a href="https://tibosay.com/zh" target="_blank" rel="noopener noreferrer">TiboSay 參考網站</a><a href="https://help.openai.com/en/articles/20001498-how-resets-work-in-codex" target="_blank" rel="noopener noreferrer">OpenAI 重置說明</a></div><details><summary>公開資料與同步狀態</summary><p>2026/12/02 核查：TiboSay 自述根據 @thsottiaux 公開貼文，由 AI 分類，與 OpenAI 無隸屬關係。網站有免費 API 文件，條款允許合理使用；初版未取得 API 回應；2026/12/02 已成功取得公開 JSON，但長期穩定性仍無保證。V1.2 透過 GitHub Actions 查詢公開 API，再發布同源快照；不把 AI 預測當成公告。</p><p>同步時效見頁面上方。2026/12/02 已實測 API 200；單次成功不代表保證可用。來源沒有 CORS 回應標頭，因此由排程擷取，瀏覽器不直連第三方。</p><div class="links-row"><a href="https://tibosay.com/zh/cli" target="_blank" rel="noopener noreferrer">API 文件</a><a href="https://tibosay.com/zh/terms" target="_blank" rel="noopener noreferrer">使用條款</a></div></details></div></div></section>
+<footer><p>獨立的個人時間工具，與 OpenAI、Anthropic 無隸屬關係。</p><p>V1.5 · 共用額度與公告狀態 · 不呼叫付費 API</p></footer>
 </main><div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script id="reset-core">
 /* CORE_START: shared by the page and dependency-free regression tests. */
@@ -58,7 +58,7 @@ const ResetCore = (() => {
   const KEY='codex-reset-taiwan:v1', ZONES=['Asia/Taipei','America/Los_Angeles','PST','PDT','UTC'];
   const INITIAL={at:'2026-12-03T00:00:00.000Z',kind:'estimate',url:'',note:'使用者提供的 2026/12/01 公告截圖推算；原文網址未驗證。',updatedAt:null};
   const blank=()=>({at:null,used:null,reserve:10,updatedAt:null});
-  const defaults=()=>({version:1,global:{...INITIAL},personal:blank(),services:{chatgpt:blank(),claude:blank()}});
+  const defaults=()=>({version:1,global:{...INITIAL},personal:blank(),sharedPersonal:null,services:{chatgpt:blank(),claude:blank()}});
   function parts(ms,zone){return Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));}
   function wall(ms,zone){const p=parts(ms,zone);return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;}
   function parseWall(value){
@@ -86,9 +86,11 @@ const ResetCore = (() => {
     const g=s.global,p=s.personal;
     if(!isISO(g.at)||!['estimate','reported'].includes(g.kind)||typeof g.note!=='string'||g.note.length>700||!(g.updatedAt===null||isISO(g.updatedAt))||!(p.at===null||isISO(p.at))||!(p.updatedAt===null||isISO(p.updatedAt)))throw new Error('設定檔包含無效日期或來源資料。');
     if(!(p.used===null||typeof p.used==='number')||typeof p.reserve!=='number')throw new Error('設定檔用量格式無效。');
-    return {version:1,global:{at:g.at,kind:g.kind,url:safeUrl(g.url),note:g.note,updatedAt:g.updatedAt},personal:{at:p.at,used:percent(p.used,'用量'),reserve:percent(p.reserve,'保留額度')??10,updatedAt:p.updatedAt},services:{chatgpt:profile(s.services?.chatgpt),claude:profile(s.services?.claude)}};
+    return {version:1,global:{at:g.at,kind:g.kind,url:safeUrl(g.url),note:g.note,updatedAt:g.updatedAt},personal:{at:p.at,used:percent(p.used,'用量'),reserve:percent(p.reserve,'保留額度')??10,updatedAt:p.updatedAt},sharedPersonal:s.sharedPersonal==null?null:profile(s.sharedPersonal),services:{chatgpt:profile(s.services?.chatgpt),claude:profile(s.services?.claude)}};
   }
   function profile(p){if(p===undefined)return blank();if(!p||!(p.at===null||isISO(p.at))||!(p.updatedAt===null||isISO(p.updatedAt))||!(p.used===null||typeof p.used==='number')||typeof p.reserve!=='number')throw new Error('服務設定格式無效。');return{at:p.at,used:percent(p.used,'用量'),reserve:percent(p.reserve,'保留額度')??10,updatedAt:p.updatedAt};}
+  // Preserve both legacy records; a new shared record takes precedence after saving.
+  function shared(s){if(s.sharedPersonal)return s.sharedPersonal;const a=s.personal,b=s.services.chatgpt,has=p=>p.at!==null||p.used!==null||p.updatedAt!==null;if(!has(a))return b;if(!has(b))return a;return (Date.parse(b.updatedAt)||0)>(Date.parse(a.updatedAt)||0)?b:a;}
   function relativeAt(hours,minutes,now){if(hours===''&&minutes==='')return null;const h=hours===''?0:Number(hours),m=minutes===''?0:Number(minutes);if(!Number.isInteger(h)||!Number.isInteger(m)||h<0||h>744||m<0||m>59||h*60+m<=0)throw new Error('請填入有效的剩餘時間：小時 0–744、分鐘 0–59，至少 1 分鐘。');return new Date(now+(h*60+m)*60000).toISOString();}
   function dial(at,now){if(!at)return null;const hours=(Date.parse(at)-now)/3600000;return{hours,angle:Math.max(0,Math.min(24,hours))/24*360,expired:hours<=0,beyond:hours>24};}
   function load(storage){try{const raw=storage.getItem(KEY);if(!raw)return{state:defaults(),warning:''};return{state:normalize(JSON.parse(raw)),warning:''};}catch{return{state:defaults(),warning:'本機資料無法讀取或格式損毀，已使用初始設定。若瀏覽器封鎖儲存，請匯出備份。'};}}
@@ -98,7 +100,7 @@ const ResetCore = (() => {
   function pacific(ms){const p=parts(ms,'America/Los_Angeles');const offset=(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(ms/60000)*60000)/3600000;return{label:offset===-7?'PDT':'PST',gap:8-offset,wall:`${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}`};}
   function approximate(at,now){const hours=(Date.parse(at)-now)/3600000;if(hours<=0)return '預估時間已過';if(hours<1)return '預估不到 1 小時';return '預估約 '+Math.round(hours)+' 小時後';}
   function timeline(targetAt,sourceAt,now){const target=Date.parse(targetAt),source=sourceAt?Date.parse(sourceAt):NaN;if(!Number.isFinite(target))throw new Error('Invalid timeline target');const values=[now,target];if(Number.isFinite(source))values.push(source);const low=Math.min(...values),high=Math.max(...values),pad=Math.max(3*3600000,(high-low)*0.15),start=Math.floor((low-pad)/3600000)*3600000,end=Math.ceil((high+pad)/3600000)*3600000;const position=t=>Math.max(0,Math.min(100,(t-start)/(end-start)*100));return{start,end,now:position(now),target:position(target),source:Number.isFinite(source)?position(source):null,gapHours:Number.isFinite(source)?(target-source)/3600000:null};}
-  return{relativeAt,dial,timeline,approximate,KEY,INITIAL,defaults,parts,wall,fromWall,isISO,safeUrl,percent,normalize,load,save,countdown,budget,pacific};
+  return{shared,relativeAt,dial,timeline,approximate,KEY,INITIAL,defaults,parts,wall,fromWall,isISO,safeUrl,percent,normalize,load,save,countdown,budget,pacific};
 })();
 /* CORE_END */
 </script>
@@ -108,21 +110,27 @@ const ResetCore = (() => {
   const C=ResetCore,$=id=>document.getElementById(id);
   let storage;try{storage=window.localStorage;}catch{storage={getItem(){throw 0},setItem(){throw 0}};}
   const loaded=C.load(storage);let state=loaded.state,timer,toastTimer,pendingRemote=null;const dirtyForms=new Set();
-  const NAMES={codex:'Codex',chatgpt:'ChatGPT',claude:'Claude'};let service='codex';try{const saved=storage.getItem('ai-reset:selected-service');if(saved in NAMES)service=saved;}catch{}
-  const drafts=new Map();function personal(){return service==='codex'?state.personal:state.services[service];}function setPersonal(p){if(service==='codex')state.personal=p;else state.services[service]=p;}
+  const NAMES={codex:'ChatGPT／Codex',claude:'Claude'};let service='codex';try{const saved=storage.getItem('ai-reset:selected-service');if(saved==='chatgpt')service='codex';else if(saved in NAMES)service=saved;}catch{}
+  const drafts=new Map();function personal(){return service==='codex'?C.shared(state):state.services[service];}function setPersonal(p){if(service==='codex')state.sharedPersonal=p;else state.services[service]=p;}
   const SYNC_KEY='codex-reset-taiwan:sync:v1';let syncData=null,autoEnabled=!state.global.updatedAt,lastSnapshotCheck=0,syncBusy=false,snapshotError=false;
   try{const pref=storage.getItem(SYNC_KEY+':mode');if(pref)autoEnabled=pref==='auto';const cache=JSON.parse(storage.getItem(SYNC_KEY)||'null');if(cache&&validSnapshot(cache))syncData=cache;}catch{}
   function validSnapshot(d){return d&&d.version===1&&['ok','error'].includes(d.health)&&(d.retrievedAt===null||C.isISO(d.retrievedAt))&&C.isISO(d.attemptedAt)&&typeof d.issue==='string'&&d.issue.length<1000;}
   function validEvent(e){return e&&/^\d{10,25}$/.test(e.id)&&e.url==='https://x.com/thsottiaux/status/'+e.id&&C.isISO(e.publishedAt)&&(e.targetAt===null||C.isISO(e.targetAt))&&typeof e.text==='string'&&e.text.length<=700;}
   function liveCandidate(){const d=syncData,e=d?.candidate;if(!autoEnabled||!d||!d.retrievedAt||Date.parse(d.retrievedAt)>Date.now()+300000||!validEvent(e)||e.type!=='regular'||e.status!=='scheduled'||!e.targetAt||Date.parse(e.targetAt)<=Date.now()||Date.parse(e.targetAt)-Date.now()>30*86400000)return null;return e;}
-  function globalView(){const e=liveCandidate();return e?{at:e.targetAt,kind:'estimate',url:e.url,note:'TiboSay 轉載 Tibo 公告，時間為第三方推算，未經本站驗證。',updatedAt:syncData.retrievedAt,origin:'auto',publishedAt:e.publishedAt}:state.global;}
+  function announcement(d,now){
+    const latest=validEvent(d?.latest)&&d.latest.type==='regular'&&d.latest.status==='executed'&&Date.parse(d.latest.publishedAt)<=now?d.latest:null;
+    const scheduled=validEvent(d?.scheduled)&&d.scheduled.type==='regular'&&d.scheduled.status==='scheduled'?d.scheduled:null;
+    const window=scheduled&&/\bEOD\b|end of (?:the )?day/i.test(scheduled.text)?scheduled:null;
+    return {latest,window,suppress:!!(latest||window||d?.health==='ok')};
+  }
+  function globalView(){const e=liveCandidate();return e?{at:e.targetAt,kind:'estimate',url:e.url,note:'TiboSay 轉載 Tibo 公告，時間為第三方推算，未經本站驗證。',updatedAt:syncData.retrievedAt,origin:'auto',publishedAt:e.publishedAt}:{...state.global,origin:state.global.updatedAt?'manual':'initial'};}
   function syncUI(){
     $('auto-sync').checked=autoEnabled;const d=syncData,e=d?.scheduled;
     setText('mode-label',service==='codex'?(autoEnabled?'Codex 公告同步 · 個人手動':'Codex 公告未採用 · 個人手動'):'個人手動記錄 · 未連接帳戶');
     const stale=d?.retrievedAt&&Date.now()-Date.parse(d.retrievedAt)>2*3600000;
-    setText('sync-state',!d?'尚未取得同步資料，使用手動預估。':snapshotError||d.health==='error'?'本次更新失敗，保留舊資料。':stale?'同步資料已超過 2 小時，僅保留最後已知預估。':'已取得公告快照'+(liveCandidate()?'，已套用全球預估。':'，未變更倒數。'));
+    setText('sync-state',!d?'尚未取得同步資料，使用手動預估。':snapshotError||d.health==='error'?'本次更新失敗，保留舊資料。':stale?'同步資料已超過 2 小時，請核對最新原文。':'已取得公告快照'+(liveCandidate()?'，已套用全球預估。':'，未變更倒數。'));
     setText('sync-stamp',d?'最後成功取得：'+(d.retrievedAt?tw(d.retrievedAt)+' 台灣時間':'從未成功')+' · 排程嘗試：'+tw(d.attemptedAt):'最後成功取得：從未成功');
-    const show=validEvent(e);setText('sync-post',show?'來源預計時間：'+(e.targetAt?tw(e.targetAt)+' 台灣時間':'未提供')+' · '+e.text:'目前沒有可顯示的預告。');
+    const show=validEvent(e);setText('sync-post',show?(/\bEOD\b/i.test(e.text)?'來源提供的 EOD 期限（非重置時刻）：':'來源預計時間：')+(e.targetAt?tw(e.targetAt)+' 台灣時間':'未提供')+' · '+e.text:'目前沒有可顯示的預告。');
     $('sync-link').hidden=!show;if(show)$('sync-link').href=e.url;
     setText('sync-issue',d?.issue||'');
     if(!autoEnabled&&d)setText('sync-issue','你目前使用手動覆寫；仍可查看最新公告快照。'+(d.issue||''));
@@ -152,11 +160,20 @@ const ResetCore = (() => {
   function render(){
     const now=Date.now(),g=globalView(),p=personal(),cd=C.countdown(g.at,now),pc=C.countdown(p.at,now),pt=C.pacific(Date.parse(g.at));
     const current=C.parts(now,'Asia/Taipei');setText('now-tw',`${current.year}/${current.month}/${current.day} ${current.hour}:${current.minute}:${String(new Date(now).getUTCSeconds()).padStart(2,'0')}`);$('now-tw').dateTime=new Date(now).toISOString();
-    setText('global-approx',C.approximate(g.at,now));renderDial('global',g.at,now,true);renderDial('personal',p.at,now,false);document.querySelectorAll('[data-service]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.service===service)));setText('personal-heading','我的 '+NAMES[service]+' 重置時間');setText('quota-heading',NAMES[service]+' 的額度');setText('service-help',service==='codex'?'個人時間依帳戶記錄；Codex 公告另列下方。':NAMES[service]+' 以你的帳戶顯示為準，不會套用 Codex 公告。');$('global-section').hidden=service!=='codex';document.querySelector('.sync-box').hidden=service!=='codex';document.querySelector('.source').hidden=service!=='codex';
+    setText('global-approx',C.approximate(g.at,now));renderDial('global',g.at,now,true);renderDial('personal',p.at,now,false);document.querySelectorAll('[data-service]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.service===service)));setText('personal-heading','我的 '+NAMES[service]+' 重置時間');setText('quota-heading',NAMES[service]+' 的額度');setText('service-help',service==='codex'?'ChatGPT／Codex 共用額度記錄；Codex 臨時公告另列，不保證適用所有帳戶。':NAMES[service]+' 以你的帳戶顯示為準，不會套用 Codex 公告。');$('shared-rule').hidden=service!=='codex';const hasOld=p=>p.at!==null||p.used!==null||p.updatedAt!==null;const conflict=service==='codex'&&!state.sharedPersonal&&hasOld(state.personal)&&hasOld(state.services.chatgpt)&&JSON.stringify(state.personal)!==JSON.stringify(state.services.chatgpt);$('migration-note').hidden=!conflict;setText('migration-note','舊版曾分開記錄 ChatGPT 與 Codex，目前先顯示較近期儲存的一份（同時間優先 Codex）。請核對帳戶用量後重新儲存；兩份舊紀錄仍保留在匯出備份。');$('global-section').hidden=service!=='codex';document.querySelector('.sync-box').hidden=service!=='codex';document.querySelector('.source').hidden=service!=='codex';
     setText('global-target',`${g.kind==='estimate'?'預估':'手動記錄'}台灣時間 ${tw(g.at)}`);
     setText('global-conversion',`美西 ${pt.wall} ${pt.label} · 台灣快 ${pt.gap} 小時`);
     setText('global-confidence',cd.expired?'時間已到 · 待核對':g.kind==='estimate'?'預估 · 尚未確認':'公告記錄 · 未驗證');
     setText('global-status',cd.expired?'預估／記錄時間已過，請核對公告與帳戶；未自動排入下次重置。':'');
+    const news=announcement(syncData,now),suppress=(news.suppress||g.origin==='initial')&&!liveCandidate()&&(autoEnabled||g.origin==='initial');
+    setText('global-latest',news.latest?'最近完成：TiboSay 轉載 Tibo 於 '+tw(news.latest.publishedAt)+' 台灣時間發文表示已全部完成（非精確執行時間）。':'');
+    if(suppress){$('global-dial-panel').hidden=true;setText('global-approx','未提供精確重置時間');setText('global-confidence',news.latest?'來源公告已完成':'時刻未定');
+      const deadline=news.window?.targetAt,within=deadline&&Date.parse(deadline)>now;
+      setText('global-target',within?'下一次：來源推算台灣 '+tw(deadline)+' 前（EOD 期限，不是重置時刻）':'下一次：尚無可採用的未來重置時刻');
+      setText('global-conversion',news.window?'Tibo 原文只說美西明天結束前，未承諾幾點。':'');
+      setText('global-status','舊版 12/03 08:00 初始推算已撤回。你的帳戶用量頁優先，公開公告不會自動改寫個人記錄。');
+      const e=news.window||news.latest;setText('source-description',e?e.text:'目前沒有可用的精確公告時間。');setText('source-confidence','第三方轉載，原推未由本站直接驗證');setText('global-updated',syncData?.retrievedAt?tw(syncData.retrievedAt)+'（來源快照）':'尚未取得');setText('published-at',e?tw(e.publishedAt)+'（台灣時間）':'未知');
+    }
     $('personal-count').hidden=!pc;setText('personal-badge',pc?pc.expired?'已到期 · 待核對':'手動設定':'尚未設定');setText('personal-value',pc?'距離下次重置':'記錄你的帳戶時間');
     setText('personal-count',pc?`${pc.days} 天 ${String(pc.hours).padStart(2,'0')}:${String(pc.minutes).padStart(2,'0')}:${String(pc.seconds).padStart(2,'0')}`:'');
     setText('personal-target',p.at?`台灣 ${tw(p.at)}`:'填入帳戶顯示的重置時間與用量。');
@@ -172,13 +189,13 @@ const ResetCore = (() => {
     else if(b.status==='reserve'){title='已進入保留額度';body=`剩餘 ${n(b.remaining)}%，低於或等於保留目標 ${n(p.reserve)} 個百分點；平均可分配額度為 0。`;}
     else{title=b.hours<24?`到重置前可分配 ${n(b.spendable)} 個百分點`:`接下來 24 小時可分配 ${n(b.next24)} 個百分點`;body=`距離個人重置約 ${n(b.hours)} 小時。扣除保留額度後可用 ${n(b.spendable)} 個百分點，平均每小時 ${b.perHour<0.1?'< 0.1':n(b.perHour)} 個百分點。僅供平均分配，實際消耗因任務而異。`;}
     setText('advice-title',title);setText('advice-body',body);
-    setText('source-description',g.note||'使用者手動設定（無備註）');setText('source-confidence',g.kind==='estimate'?'預估／推算，尚未確認':'使用者記錄有公告，本站未驗證');setText('global-updated',g.updatedAt?`${tw(g.updatedAt)}（GMT+8，${g.origin==='auto'?'來源快照':'手動'}）`:'初始資料 2026/12/02（非同步時間）');setText('published-at',g.publishedAt?tw(g.publishedAt)+'（GMT+8，第三方提供）':'未取得可驗證的完整時間戳');syncUI();
-    const link=$('source-link');if(link.dataset.url!==g.url){link.replaceChildren();if(g.url){const a=document.createElement('a');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='查看手動提供的公告連結';link.append(a);}else link.textContent='未提供可驗證原文網址';link.dataset.url=g.url;}
+    if(!suppress){setText('source-description',g.note||'使用者手動設定（無備註）');setText('source-confidence',g.kind==='estimate'?'預估／推算，尚未確認':'使用者記錄有公告，本站未驗證');setText('global-updated',g.updatedAt?`${tw(g.updatedAt)}（GMT+8，${g.origin==='auto'?'來源快照':'手動'}）`:'初始資料 2026/12/02（非同步時間）');setText('published-at',g.publishedAt?tw(g.publishedAt)+'（GMT+8，第三方提供）':'未取得可驗證的完整時間戳');}syncUI();
+    const sourceUrl=suppress?(news.window||news.latest)?.url||'':g.url;const link=$('source-link');if(link.dataset.url!==sourceUrl){link.replaceChildren();if(sourceUrl){const a=document.createElement('a');a.href=sourceUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='查看公告原文';link.append(a);}else link.textContent='未提供可驗證原文網址';link.dataset.url=sourceUrl;}
     document.title=NAMES[service]+' 重置倒數｜AI Reset Taiwan';
   }
   function dateHelp(value){return Date.parse(value)<=Date.now()?'儲存的是已過期時間，頁面會顯示待核對。':'';}
   $('personal-form').addEventListener('submit',e=>{e.preventDefault();if(pendingRemote){toast('請先處理上方的分頁設定提示。');return;}$('personal-error').textContent='';try{let at;if($('time-method').value==='relative')at=C.relativeAt($('reset-hours').value,$('reset-minutes').value,Date.now());else{const date=$('reset-date').value,clock=$('reset-clock').value;if(Boolean(date)!==Boolean(clock))throw new Error('日期和時間都要填，或兩格都留白。');at=date?C.fromWall(date+'T'+clock,'Asia/Taipei'):null;}const input=C.percent($('usage').value,'額度'),used=input===null?null:$('usage-mode').value==='remaining'?Math.round((100-input)*10)/10:input,reserve=C.percent($('buffer').value,'保留額度')??10;setPersonal({at,used,reserve,updatedAt:new Date().toISOString()});drafts.delete(service);dirtyForms.clear();fillForms();announceSave();$('personal-error').textContent=at?dateHelp(at):'';}catch(err){$('personal-error').textContent=err.message;}});
-  $('clear-personal').addEventListener('click',()=>{const p=personal();p.at=null;p.updatedAt=new Date().toISOString();drafts.delete(service);dirtyForms.clear();fillForms();announceSave();});
+  $('clear-personal').addEventListener('click',()=>{const p={...personal(),at:null,updatedAt:new Date().toISOString()};setPersonal(p);drafts.delete(service);dirtyForms.clear();fillForms();announceSave();});
   for(const id of ['clear-personal','import-button','reset-all'])$(id).addEventListener('click',e=>{if(pendingRemote){e.preventDefault();e.stopImmediatePropagation();toast('請先處理上方的分頁設定提示。');}},true);
   $('export-settings').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='codex-reset-taiwan-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('設定備份已準備下載。');});
   $('import-button').addEventListener('click',()=>$('import-file').click());
