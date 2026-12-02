@@ -12,4 +12,8 @@ x=fixture();x.data.scheduled_reset.source.url='https://evil.example/';assert.thr
 x=fixture();x.meta.generated_at='2026-12-01T00:00:00Z';assert.throws(()=>normalize(x,now));
 x=fixture();x.data.scheduled_reset=null;assert.equal(normalize(x,now).candidate,null);
 x=fixture();x.data.scheduled_reset.announced_at='2026-12-01T06:13:50Z';assert.match(normalize(x,now).issue,/明天/);
-console.log('9 announcement validation scenarios passed');
+x=fixture();x.data.scheduled_reset.id='scheduled-'+event.id;assert.equal(normalize(x,now).candidate.id,event.id);
+x=fixture();x.data.scheduled_reset.id='scheduled-9999999999999999999';assert.throws(()=>normalize(x,now));
+x=fixture();x.data.scheduled_reset.text='Tomorrow, we reset again. It will be by EOD and not a specific time.';assert.equal(normalize(x,now).candidate,null);assert.equal(normalize(x,now).scheduled.precision,'day-end');
+x=fixture();x.data.latest_reset={...structuredClone(event),status:'executed',scheduled_for:null};assert.equal(normalize(x,now).latest.status,'executed');
+console.log('13 announcement validation scenarios passed');
