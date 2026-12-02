@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {normalize} from './sync.mjs';
+const now=Date.parse('2026-12-02T02:47:00Z');
+const event={id:'2127647342405054646',reset_type:'regular',status:'scheduled',announced_at:'2026-12-01T22:13:50.000Z',scheduled_for:'2026-12-03T00:00:00.000Z',text:'Global reset tomorrow around 4pm PST.',source:{type:'x_post',author:'thsottiaux',url:'https://x.com/thsottiaux/status/2127647342405054646'}};
+const fixture=()=>({meta:{api_version:'v1',generated_at:new Date(now).toISOString()},data:{scheduled_reset:structuredClone(event),latest_reset:null}});
+let x=fixture();assert.equal(normalize(x,now).candidate.id,event.id);
+x=fixture();x.data.scheduled_reset.scheduled_for='2026-12-02T00:00:00Z';assert.equal(normalize(x,now).candidate,null);
+x=fixture();x.data.scheduled_reset.reset_type='banked';assert.equal(normalize(x,now).candidate,null);
+x=fixture();x.data.scheduled_reset.scheduled_for=null;assert.equal(normalize(x,now).candidate,null);
+x=fixture();x.data.scheduled_reset.scheduled_for='2026-12-03T01:00:00Z';assert.match(normalize(x,now).issue,/衝突/);
+x=fixture();x.data.scheduled_reset.source.url='https://evil.example/';assert.throws(()=>normalize(x,now));
+x=fixture();x.meta.generated_at='2026-12-01T00:00:00Z';assert.throws(()=>normalize(x,now));
+x=fixture();x.data.scheduled_reset=null;assert.equal(normalize(x,now).candidate,null);
+x=fixture();x.data.scheduled_reset.announced_at='2026-12-01T06:13:50Z';assert.match(normalize(x,now).issue,/明天/);
+console.log('9 announcement validation scenarios passed');
