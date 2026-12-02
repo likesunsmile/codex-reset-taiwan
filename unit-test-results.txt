@@ -1,0 +1,22 @@
+PASS initial global estimate / no invented personal time
+PASS PST cross-day Taiwan +16h
+PASS PDT cross-day Taiwan +15h
+PASS PST / PDT explicit offsets preserved in any season
+PASS spring DST gap rejected
+PASS spring transition edges
+PASS fall DST fold requires explicit timezone
+PASS UTC and Taiwan input / leap year / year rollover
+PASS invalid dates / unsupported zones rejected
+PASS countdown at midnight / second boundary / 2 days
+PASS expired and exact deadline clamp zero / no recurrence
+PASS budget percentages / reserve / less than 24h
+PASS budget unknown / expired / zero / reserve-only
+PASS global estimate has no effect on personal budget
+PASS reload roundtrip retains both targets and usage
+PASS corrupt / disabled localStorage handled
+PASS unsafe URL / invalid import rejected
+PASS percent bounds / fractional / blank
+PASS no network requests or remote dependencies
+PASS approximate global display matches source precision
+
+20 tests passed; host timezone: Asia/Taipei
