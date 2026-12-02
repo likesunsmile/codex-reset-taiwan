@@ -5,9 +5,10 @@ const website='https://likesunsmile.github.io/codex-reset-taiwan/status.json';
 const iso=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(v)&&Number.isFinite(Date.parse(v));
 function record(v){
   if(v===null||v===undefined)return null;
-  if(!/^\d{10,25}$/.test(v.id)||v.source?.author!=='thsottiaux'||v.source?.type!=='x_post'||v.source.url!==`https://x.com/thsottiaux/status/${v.id}`||!iso(v.announced_at)||typeof v.text!=='string'||v.text.length>8000||!['regular','banked'].includes(v.reset_type)||!['scheduled','executed'].includes(v.status))throw Error('Invalid upstream event');
+  const id=typeof v.id==='string'?v.id.replace(/^scheduled-/,''):'';
+  if(!/^\d{10,25}$/.test(id)||(v.id!==id&&v.status!=='scheduled')||v.source?.author!=='thsottiaux'||v.source?.type!=='x_post'||v.source.url!==`https://x.com/thsottiaux/status/${id}`||!iso(v.announced_at)||typeof v.text!=='string'||v.text.length>8000||!['regular','banked'].includes(v.reset_type)||!['scheduled','executed'].includes(v.status))throw Error('Invalid upstream event');
   if(v.scheduled_for!==null&&!iso(v.scheduled_for))throw Error('Invalid scheduled time');
-  return{id:v.id,type:v.reset_type,status:v.status,publishedAt:new Date(v.announced_at).toISOString(),targetAt:v.scheduled_for?new Date(v.scheduled_for).toISOString():null,text:v.text.slice(0,700),url:v.source.url};
+  return{id,type:v.reset_type,status:v.status,publishedAt:new Date(v.announced_at).toISOString(),targetAt:v.scheduled_for?new Date(v.scheduled_for).toISOString():null,text:v.text.slice(0,700),url:v.source.url,precision:/\bEOD\b|end of (?:the )?day/i.test(v.text)?'day-end':'approximate'};
 }
 export function normalize(payload,now=Date.now()){
   if(payload?.meta?.api_version!=='v1'||!iso(payload.meta.generated_at)||!payload.data||!('scheduled_reset' in payload.data))throw Error('Unsupported upstream schema');
@@ -20,6 +21,7 @@ export function normalize(payload,now=Date.now()){
     else if(!scheduled.targetAt)issue='來源未提供有時區的預計時間，未套用倒數。';
     else if(Date.parse(scheduled.targetAt)<=now)issue='來源的預計時間已過，未套用倒數；請核對原文。';
     else if(Date.parse(scheduled.targetAt)-now>30*86400000||Date.parse(scheduled.targetAt)<Date.parse(scheduled.publishedAt))issue='來源時間不合理，未套用倒數。';
+    else if(scheduled.precision==='day-end')issue='原文只承諾當天結束前（EOD），沒有指定重置時刻；不顯示精確倒數。';
     else{
       // Explicit PST/PDT clock statements must agree with the supplied instant.
       const m=/\b(\d{1,2})(?::(\d\d))?\s*(am|pm)\s*(PST|PDT)\b/i.exec(scheduled.text);
